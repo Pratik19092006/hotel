@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI Payment - Royal Orchid Hotel</title>
+  <link rel="stylesheet" href="rooms.css">
+  <style>
+    .upi-wrap{max-width:800px;margin:40px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1);text-align:center;}
+    .upi-wrap h2{margin-bottom:10px;}
+    .qr{margin:20px auto;max-width:300px;}
+    .qr img{width:100%;border-radius:12px;border:1px solid #ddd;}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px;}
+    input{width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;}
+    .btn{margin-top:20px;padding:12px 20px;background:#0aa1dd;color:#fff;border:none;border-radius:8px;font-size:16px;cursor:pointer;}
+    .note{color:#555;margin-top:10px;font-size:14px;}
+  </style>
+  
+</head>
+<body>
+<header>
+  <h1>Royal Orchid Hotel</h1>
+  <nav>
+
+  </nav>
+</header>
+
+<div class="upi-wrap">
+  <h2>Pay with UPI</h2>
+  <p>Scan the QR code using any UPI app (Google Pay, PhonePe, Paytm)</p>
+
+  <!-- CHANGE THESE VALUES -->
+  <input id="upiId" placeholder="Your UPI ID (example: hotel@upi)" value="yourupi@bank" />
+  <input id="name" placeholder="Business Name" value="Royal Orchid Hotel" />
+  <input id="amount" placeholder="Amount (₹)" value="1 " />
+
+  <div class="qr">
+    <img id="qrImg" alt="UPI QR Code">
+  </div>
+
+  <button class="btn" onclick="generateQR()">Generate QR</button>
+  <button onclick="confirmPayment()" class="confirm-btn">
+    I Have Completed Payment
+</button>
+
+<script>
+function confirmPayment() {
+    window.location.href = "confirm-booking.html";
+}
+</script>
+
+  <p class="note">After payment, show the screenshot at reception or email it to us.</p>
+</div>
+
+<script>
+function generateQR(){
+  const upi = document.getElementById('upiId').value;
+  const name = document.getElementById('name').value;
+  const amt = document.getElementById('amount').value;
+  const upiUrl = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&am=${encodeURIComponent(amt)}&cu=INR`;
+  const qr = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(upiUrl)}`;
+  document.getElementById('qrImg').src = qr;
+}
+
+// auto generate first time
+generateQR();
+</script>
+</body>
+</html>

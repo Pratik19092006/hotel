@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Room - Royal Orchid Hotel</title>
+  <link rel="stylesheet" href="rooms.css">
+  <style>
+    .form-wrap{max-width:700px;margin:40px auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1);}    
+    .form-wrap h2{text-align:center;margin-bottom:20px;}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+    label{font-weight:bold;font-size:14px;}
+    input,select,textarea{width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;}
+    button{margin-top:20px;width:100%;padding:12px;background:#0aa1dd;color:#fff;border:none;border-radius:6px;font-size:16px;cursor:pointer;}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Royal Orchid Hotel</h1>
+  <nav>
+   
+  </nav>
+</header>
+
+<div class="form-wrap">
+  <h2>Room Booking Form</h2>
+  <form>
+    <div class="row">
+      <div><label>Name</label><input type="text" required></div>
+      <div><label>Email</label><input type="email" required></div>
+    </div>
+    <div class="row">
+      <div><label>Check-in</label><input type="date" required></div>
+      <div><label>Check-out</label><input type="date" required></div>
+    </div>
+    <div class="row">
+      <div><label>Room Type</label>
+        <select>
+          <option>Deluxe Room</option>
+          <option>Executive Suite</option>
+          <option>Standard Room</option>
+        </select>
+      </div>
+      <div><label>Guests</label><input type="number" min="1" value="1"></div>
+    </div>
+    <label>Special Request</label>
+    <textarea rows="4"></textarea>
+    <button formaction="payment.html">Confirm Booking</button>
+
+  </form>
+</div>
+</body>
+</html>
